@@ -1,0 +1,232 @@
+[gd_scene load_steps=8 format=4 uid="uid://ckewu14sud0y6"]
+
+[ext_resource type="TileSet" uid="uid://dgti7dhspe2v8" path="res://Sprites/tileset.tres" id="1_11dti"]
+[ext_resource type="Script" uid="uid://b3tp8s7d7q0xu" path="res://Scripts/room.gd" id="1_s3j8h"]
+[ext_resource type="Script" uid="uid://f03go03i1rm8" path="res://Scripts/room_entrance.gd" id="2_s3j8h"]
+[ext_resource type="Texture2D" uid="uid://divmryxvl32mh" path="res://Sprites/Tiles.png" id="3_h1l6b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iixi8"]
+size = Vector2(16, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3mqfk"]
+radius = 4.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mqfk"]
+size = Vector2(16, 8)
+
+[node name="Room_Template" type="StaticBody2D"]
+script = ExtResource("1_s3j8h")
+
+[node name="Base" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAABAPj/AAAHAAMAAAD+//j/AAAHAAMAABACAPj/AAAGAAcAAAADAPj/AAAGAAcAAAAEAPj/AAAGAAcAAAAFAPj/AAAGAAcAAAAGAPj/AAAGAAcAAAAHAPn/AAAGAAcAAFAHAP7/AAAHAAMAAAAHAAEAAAAHAAMAAFD9//j/AAAGAAcAAAD8//j/AAAGAAcAAAD7//j/AAAGAAcAAAD6//j/AAAGAAcAAAD5//j/AAAGAAcAAAD4//j/AAAAAAsAAAAHAPj/AAAHAAsAAAAHAPr/AAAGAAcAAFAHAPv/AAAGAAcAAFAHAPz/AAAGAAcAAFAHAP3/AAAGAAcAAFAHAAIAAAAGAAcAAFAHAAMAAAAGAAcAAFAHAAQAAAAGAAcAAFAHAAUAAAAGAAcAAFAHAAYAAAAGAAcAAFAHAAcAAAAHAAsAACD4/wcAAAAHAAsAADD5/wcAAAAGAAcAAAD6/wcAAAAGAAcAAAD7/wcAAAAGAAcAAAD8/wcAAAAGAAcAAAD9/wcAAAAGAAcAAAD+/wcAAAAHAAMAAAABAAcAAAAHAAMAABACAAcAAAAGAAcAAAADAAcAAAAGAAcAAAAEAAcAAAAGAAcAAAAFAAcAAAAGAAcAAAAGAAcAAAAGAAcAAAD4//n/AAAGAAcAAFD4//r/AAAGAAcAAFD4//v/AAAGAAcAAFD4//z/AAAGAAcAAFD4//3/AAAGAAcAAFD4//7/AAAHAAMAAFD4/wEAAAAHAAMAAED4/wIAAAAGAAcAAFD4/wMAAAAGAAcAAFD4/wQAAAAGAAcAAFD4/wUAAAAGAAcAAFD4/wYAAAAGAAcAAFA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="WallCollider" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-56, -56, -8, -56, -8, -81, -81, -81, -81, -8, -56, -8)
+
+[node name="WallCollider2" type="CollisionPolygon2D" parent="."]
+rotation = 1.5707964
+polygon = PackedVector2Array(-56, -56, -8, -56, -8, -81, -81, -81, -81, -8, -56, -8)
+
+[node name="WallCollider3" type="CollisionPolygon2D" parent="."]
+rotation = 3.1415927
+polygon = PackedVector2Array(-56, -56, -8, -56, -8, -81, -81, -81, -81, -8, -56, -8)
+
+[node name="WallCollider4" type="CollisionPolygon2D" parent="."]
+rotation = 4.712389
+polygon = PackedVector2Array(-56, -56, -8, -56, -8, -81, -81, -81, -81, -8, -56, -8)
+
+[node name="Entrance_North" type="Node2D" parent="."]
+script = ExtResource("2_s3j8h")
+
+[node name="Door" type="Node2D" parent="Entrance_North"]
+
+[node name="Tunnel" type="TileMapLayer" parent="Entrance_North/Door"]
+tile_map_data = PackedByteArray("AAD+//f/AAAGAAcAAGD+//b/AAAGAAcAAGABAPf/AAAGAAcAAGABAPb/AAAGAAcAAGA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="Door_Shut" type="StaticBody2D" parent="Entrance_North/Door"]
+position = Vector2(0, -60)
+
+[node name="DoorSprite" type="Sprite2D" parent="Entrance_North/Door/Door_Shut"]
+position = Vector2(-4, 0)
+texture = ExtResource("3_h1l6b")
+region_enabled = true
+region_rect = Rect2(11, 21, 8, 8)
+
+[node name="DoorSprite2" type="Sprite2D" parent="Entrance_North/Door/Door_Shut"]
+position = Vector2(4, 0)
+texture = ExtResource("3_h1l6b")
+region_enabled = true
+region_rect = Rect2(11, 21, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_North/Door/Door_Shut"]
+shape = SubResource("RectangleShape2D_iixi8")
+
+[node name="Exit Trigger" type="Area2D" parent="Entrance_North"]
+position = Vector2(0, -72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_North/Exit Trigger"]
+shape = SubResource("CircleShape2D_3mqfk")
+
+[node name="PlayerSpawn" type="Node2D" parent="Entrance_North"]
+position = Vector2(0, -51)
+
+[node name="Barrier" type="StaticBody2D" parent="Entrance_North"]
+visible = false
+position = Vector2(0, -64)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Entrance_North/Barrier"]
+tile_map_data = PackedByteArray("AAD//wAAAAAHAAMAAAAAAAAAAAAHAAMAABA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_North/Barrier"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_3mqfk")
+
+[node name="Entrance_East" type="Node2D" parent="."]
+rotation = 1.5707964
+script = ExtResource("2_s3j8h")
+
+[node name="Door" type="Node2D" parent="Entrance_East"]
+
+[node name="Tunnel" type="TileMapLayer" parent="Entrance_East/Door"]
+tile_map_data = PackedByteArray("AAD+//f/AAAGAAcAAGD+//b/AAAGAAcAAGABAPf/AAAGAAcAAGABAPb/AAAGAAcAAGA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="Door_Shut" type="StaticBody2D" parent="Entrance_East/Door"]
+position = Vector2(0, -60)
+
+[node name="DoorSprite" type="Sprite2D" parent="Entrance_East/Door/Door_Shut"]
+position = Vector2(-4, 0)
+texture = ExtResource("3_h1l6b")
+region_enabled = true
+region_rect = Rect2(11, 21, 8, 8)
+
+[node name="DoorSprite2" type="Sprite2D" parent="Entrance_East/Door/Door_Shut"]
+position = Vector2(4, 0)
+texture = ExtResource("3_h1l6b")
+region_enabled = true
+region_rect = Rect2(11, 21, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_East/Door/Door_Shut"]
+shape = SubResource("RectangleShape2D_iixi8")
+
+[node name="Exit Trigger" type="Area2D" parent="Entrance_East"]
+position = Vector2(0, -72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_East/Exit Trigger"]
+shape = SubResource("CircleShape2D_3mqfk")
+
+[node name="PlayerSpawn" type="Node2D" parent="Entrance_East"]
+position = Vector2(0, -51)
+
+[node name="Barrier" type="StaticBody2D" parent="Entrance_East"]
+visible = false
+position = Vector2(0, -64)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Entrance_East/Barrier"]
+tile_map_data = PackedByteArray("AAD//wAAAAAHAAMAADAAAAAAAAAHAAMAABA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_East/Barrier"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_3mqfk")
+
+[node name="Entrance_South" type="Node2D" parent="."]
+rotation = 3.1415927
+script = ExtResource("2_s3j8h")
+
+[node name="Door" type="Node2D" parent="Entrance_South"]
+
+[node name="Tunnel" type="TileMapLayer" parent="Entrance_South/Door"]
+tile_map_data = PackedByteArray("AAD+//f/AAAGAAcAAGD+//b/AAAGAAcAAGABAPf/AAAGAAcAAGABAPb/AAAGAAcAAGA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="Door_Shut" type="StaticBody2D" parent="Entrance_South/Door"]
+position = Vector2(0, -60)
+
+[node name="DoorSprite" type="Sprite2D" parent="Entrance_South/Door/Door_Shut"]
+position = Vector2(-4, 0)
+texture = ExtResource("3_h1l6b")
+region_enabled = true
+region_rect = Rect2(11, 21, 8, 8)
+
+[node name="DoorSprite2" type="Sprite2D" parent="Entrance_South/Door/Door_Shut"]
+position = Vector2(4, 0)
+texture = ExtResource("3_h1l6b")
+region_enabled = true
+region_rect = Rect2(11, 21, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_South/Door/Door_Shut"]
+shape = SubResource("RectangleShape2D_iixi8")
+
+[node name="Exit Trigger" type="Area2D" parent="Entrance_South"]
+position = Vector2(0, -72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_South/Exit Trigger"]
+shape = SubResource("CircleShape2D_3mqfk")
+
+[node name="PlayerSpawn" type="Node2D" parent="Entrance_South"]
+position = Vector2(0, -51)
+
+[node name="Barrier" type="StaticBody2D" parent="Entrance_South"]
+visible = false
+position = Vector2(0, -64)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Entrance_South/Barrier"]
+tile_map_data = PackedByteArray("AAD//wAAAAAHAAMAADAAAAAAAAAHAAMAACA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_South/Barrier"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_3mqfk")
+
+[node name="Entrance_West" type="Node2D" parent="."]
+rotation = -1.574549
+script = ExtResource("2_s3j8h")
+
+[node name="Door" type="Node2D" parent="Entrance_West"]
+
+[node name="Tunnel" type="TileMapLayer" parent="Entrance_West/Door"]
+tile_map_data = PackedByteArray("AAD+//f/AAAGAAcAAGD+//b/AAAGAAcAAGABAPf/AAAGAAcAAGABAPb/AAAGAAcAAGA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="Door_Shut" type="StaticBody2D" parent="Entrance_West/Door"]
+position = Vector2(0, -60)
+
+[node name="DoorSprite" type="Sprite2D" parent="Entrance_West/Door/Door_Shut"]
+position = Vector2(-4, 0)
+texture = ExtResource("3_h1l6b")
+region_enabled = true
+region_rect = Rect2(11, 21, 8, 8)
+
+[node name="DoorSprite2" type="Sprite2D" parent="Entrance_West/Door/Door_Shut"]
+position = Vector2(4, 0)
+texture = ExtResource("3_h1l6b")
+region_enabled = true
+region_rect = Rect2(11, 21, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_West/Door/Door_Shut"]
+shape = SubResource("RectangleShape2D_iixi8")
+
+[node name="Exit Trigger" type="Area2D" parent="Entrance_West"]
+position = Vector2(0, -72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_West/Exit Trigger"]
+shape = SubResource("CircleShape2D_3mqfk")
+
+[node name="PlayerSpawn" type="Node2D" parent="Entrance_West"]
+position = Vector2(0, -51)
+
+[node name="Barrier" type="StaticBody2D" parent="Entrance_West"]
+visible = false
+position = Vector2(0, -64)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Entrance_West/Barrier"]
+tile_map_data = PackedByteArray("AAD//wAAAAAHAAMAAAAAAAAAAAAHAAMAACA=")
+tile_set = ExtResource("1_11dti")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entrance_West/Barrier"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_3mqfk")
