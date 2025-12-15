@@ -87,6 +87,7 @@ shape = SubResource("RectangleShape2D_3mqfk")
 [node name="Entrance_East" type="Node2D" parent="."]
 rotation = 1.5707964
 script = ExtResource("2_s3j8h")
+direction = 1
 
 [node name="Door" type="Node2D" parent="Entrance_East"]
 
@@ -136,6 +137,7 @@ shape = SubResource("RectangleShape2D_3mqfk")
 [node name="Entrance_South" type="Node2D" parent="."]
 rotation = 3.1415927
 script = ExtResource("2_s3j8h")
+direction = 2
 
 [node name="Door" type="Node2D" parent="Entrance_South"]
 
@@ -185,6 +187,7 @@ shape = SubResource("RectangleShape2D_3mqfk")
 [node name="Entrance_West" type="Node2D" parent="."]
 rotation = -1.574549
 script = ExtResource("2_s3j8h")
+direction = 3
 
 [node name="Door" type="Node2D" parent="Entrance_West"]
 
